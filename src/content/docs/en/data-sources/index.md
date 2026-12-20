@@ -155,7 +155,7 @@ To remove something you already ingested, or when the source has been deleted, *
 
 - Give each chunk a `doc_id` ([metadata](/ai-tech-notes/en/data-modeling/metadata/))
 - When an item matches an exclusion rule, or the source is deleted or updated → **delete** the chunks with that `doc_id` **from the DB** (for updates, delete and then re-ingest)
-- Running this as a regular job is **expiration sync** ([Sync jobs and expiration rules](/ai-tech-notes/en/data-modeling/versioning/#同期ジョブと失効ルール))
+- Running this as a regular job is **expiration sync** ([Sync jobs and expiration rules](/ai-tech-notes/en/data-modeling/versioning/#sync-jobs-and-expiration-rules))
 
 ### Glossary (vague phrase → actual processing)
 
