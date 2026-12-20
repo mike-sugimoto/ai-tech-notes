@@ -1,0 +1,134 @@
+---
+title: AI Tech Notes
+description: Study notes for junior engineers to learn LLM development step by step, from LLM basics to RAG, MCP, and agent development, and to understand how an in-house knowledge AI is built.
+template: doc
+hero:
+  tagline: Technical notes that take junior engineers step by step from how LLMs work to RAG, MCP, and agent development.
+  actions:
+    - text: Start with LLM basics
+      link: /ai-tech-notes/en/llm-basics/
+      icon: right-arrow
+      variant: primary
+    - text: View on GitHub
+      link: https://github.com/mike-sugimoto/ai-tech-notes
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## What this site is for
+
+**AI Tech Notes** is a set of technical notes for **junior engineers learning the basics of LLMs (large language models)**.
+It starts with the foundations, such as tokens and the context window, and moves on to RAG, MCP, and agent development.
+The running example is an in-house knowledge AI that works on company data (mostly in Microsoft products) and handles **answering questions, drafting documents, and assisting reviews**.
+At the end, an advanced section shows how these parts fit together into a system architecture.
+
+The goal is that you **understand why an LLM behaves the way it does** and **can explain what to choose and why to build it that way**.
+
+## Chapters
+
+<CardGrid stagger>
+  <Card title="LLM Basics" icon="open-book">
+    Tokens, the context window, model selection: the foundation for using and choosing LLMs.
+    [Read →](/ai-tech-notes/en/llm-basics/)
+  </Card>
+  <Card title="RAG Design" icon="puzzle">
+    Chunking, retrieval, reranking, and evaluation: the core of accurate answers.
+    [Read →](/ai-tech-notes/en/rag/)
+  </Card>
+  <Card title="Using MCP" icon="seti:config">
+    The role of MCP, server design, how to keep token usage down, and when to use MCP instead of RAG.
+    [Read →](/ai-tech-notes/en/mcp/)
+  </Card>
+  <Card title="Agent Development" icon="random">
+    Spec-driven development, loop engineering, harness design, Skills, and subagents: handing work to agents.
+    [Read →](/ai-tech-notes/en/agents/)
+  </Card>
+  <Card title="Data Sources (Microsoft-centric)" icon="seti:folder">
+    How to connect to File Server, Confluence, Jira, GitHub, and SharePoint.
+    [Read →](/ai-tech-notes/en/data-sources/)
+  </Card>
+  <Card title="Data Design & Formats" icon="document">
+    Why Markdown is recommended, adding metadata, YAML tags, versioning, and avoiding duplicates.
+    [Read →](/ai-tech-notes/en/data-modeling/)
+  </Card>
+  <Card title="Anti-patterns" icon="warning">
+    Common failures in data, retrieval, MCP, security, cost, and operations, and how to avoid them.
+    [Read →](/ai-tech-notes/en/anti-patterns/)
+  </Card>
+  <Card title="Cost & ROI" icon="approve-check">
+    Cost structure and estimates, the order of optimizations, choosing systems with cost in mind, and measuring ROI.
+    [Read →](/ai-tech-notes/en/cost-roi/)
+  </Card>
+  <Card title="Use Cases (Advanced)" icon="rocket">
+    Typical use cases for answering, drafting, and reviewing, with recommended architectures and a Microsoft 365 example.
+    [Read →](/ai-tech-notes/en/use-cases/)
+  </Card>
+</CardGrid>
+
+## How to read this site
+
+The chapters are ordered so that reading the sidebar from top to bottom takes you from the basics to advanced topics.
+
+1. **[LLM Basics](/ai-tech-notes/en/llm-basics/)**: tokens, the context window, model selection, and controlling generation. The foundation for every later chapter
+2. **[RAG](/ai-tech-notes/en/rag/) → [MCP](/ai-tech-notes/en/mcp/)**: two ways to give an LLM your company's knowledge and tools
+3. **[Agent Development](/ai-tech-notes/en/agents/)**: ideas and mechanisms for handing work to agents
+4. **[Data Sources](/ai-tech-notes/en/data-sources/) / [Data Design & Formats](/ai-tech-notes/en/data-modeling/)**: how to collect and prepare the data the AI reads
+5. **[Cost & ROI](/ai-tech-notes/en/cost-roi/)**: how pricing works and how to keep costs down
+6. **[Anti-patterns](/ai-tech-notes/en/anti-patterns/)**: a look back at everything so far through common failures
+7. **[Use Cases (Advanced)](/ai-tech-notes/en/use-cases/)**: combine what you learned and review the system architecture for each use case
+
+## Scope
+
+- **Audience:** junior engineers who have started working on LLM-based development (basic programming knowledge assumed)
+- **In scope:** in-house data, mainly in Microsoft products (File Server / Confluence / Jira / GitHub / SharePoint)
+- **In scope:** architectures that use general-purpose LLMs (Claude / GPT / Gemini, etc.) through APIs and cloud services
+- **Out of scope:** Google Workspace (Drive / Docs, etc.)
+- **Out of scope:** implementation details of model pre-training and fine-tuning, and building on-premises GPU infrastructure
+
+## What's new
+
+| Date | Pages | Changes |
+| --- | --- | --- |
+| 2026-12-21 | All pages | The site is now bilingual. English is the main version, and the Japanese version moved to [/ja/](/ai-tech-notes/ja/) |
+| 2026-11-28 | Top / [Versioning and duplicates](/ai-tech-notes/en/data-modeling/versioning/) / [M365 example](/ai-tech-notes/en/use-cases/m365-copilot-claude-reference/) | Reworked the top page and reading guide as study notes for junior engineers. Merged the "duplicate versions" problem into versioning, and turned anti-patterns into a single index page. Moved the M365 reference architecture into the use-cases chapter |
+| 2026-11-28 | Top / [Reference architectures](/ai-tech-notes/en/use-cases/reference-architectures/) | Merged "Introduction" into the top page, and merged "System overview" into reference architectures (overview, design decisions, and per-use-case architectures on one page) |
+| 2026-11-28 | [Harness design](/ai-tech-notes/en/agents/harness/) | Building blocks of a harness, Anthropic's three patterns, a harness for long-running tasks (initializer agent + progress file), and how it maps to Claude Code |
+| 2026-11-28 | [Skills](/ai-tech-notes/en/agents/skills/) | How instructions load only when needed, how to write `SKILL.md`, controlling invocation, and when to use Skills instead of `CLAUDE.md` or MCP |
+| 2026-11-28 | [Subagents](/ai-tech-notes/en/agents/subagents/) | Doing work in a separate context and returning only the result, how to write definition files, and how subagents differ from agent teams |
+| 2026-11-28 | [Agent Development (new chapter)](/ai-tech-notes/en/agents/) | New chapter. Explains how [spec-driven development (SDD)](/ai-tech-notes/en/agents/spec-driven/), [loop engineering](/ai-tech-notes/en/agents/loop-engineering/), and harness design relate |
+
+## The state of things in 2026
+
+This site assumes the following current situation.
+
+- **RAG has shifted from "something you build" to "something you choose".** Managed services now offer hybrid search,
+  reranking, permission trimming, and agentic retrieval, so you can choose how much to build yourself.
+- **MCP has become the standard way to connect AI to tools and data.** Major AI clients, developer tools, and M365 Copilot
+  support it, and a split is settling in: "RAG for static knowledge, MCP for current state and actions".
+- **Long context windows and prompt caching are now common.** "Pass everything" is technically possible, but for cost,
+  accuracy, and permissions, it is still important to **narrow down with retrieval before passing data in**.
+- **Security concerns have become concrete.** LLM-specific risks such as indirect prompt injection and excessive agency
+  are now catalogued by OWASP and others, and need to be addressed at design time.
+
+## Conventions
+
+| Element | Meaning |
+| --- | --- |
+| **References** at the end of each page | Links to the primary sources (official docs, specifications, official blogs) behind the content |
+| **Last updated** in the footer | The date the page was last checked against the latest information |
+| **Caution** boxes | Things to check before adopting: preview features, prices and specs that change often, etc. |
+| **Tip** boxes | Practical know-how and rules of thumb |
+
+:::note[About freshness]
+AI service names, prices, and feature availability change quickly.
+Treat numbers and feature availability as of each page's last-updated date, and check the linked sources for the current status before adopting anything.
+:::
+
+## References
+
+- [Model Context Protocol — Introduction](https://modelcontextprotocol.io/) — modelcontextprotocol.io
+- [Microsoft 365 Copilot connectors overview](https://learn.microsoft.com/microsoftsearch/connectors-overview) — Microsoft Learn
+- [Relevance in Azure AI Search](https://learn.microsoft.com/azure/search/search-relevance-overview) — Microsoft Learn
+- [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/) — OWASP GenAI Security Project

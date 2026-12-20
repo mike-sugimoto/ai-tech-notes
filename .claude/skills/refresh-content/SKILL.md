@@ -1,61 +1,64 @@
 ---
 name: refresh-content
-description: サイトのコンテンツを最新情報で更新する月次作業の手順。「コンテンツを更新して」「最新情報に更新」「月次更新」などと依頼されたときに使う。最終更新日が 2 か月以上前のページを、章ごとにサブエージェントへ順番に任せて更新し、最後に PR を作る。
+description: Monthly procedure for refreshing the site's content with the latest information. Use when asked to "refresh the content", "update to the latest information", 「コンテンツを更新して」「最新情報に更新」「月次更新」, etc. Pages whose lastUpdated is two months old or more are handed to subagents one chapter at a time (English first, then the Japanese translation), and a PR is created at the end.
 ---
 
-# コンテンツの定期更新
+# Regular content refresh
 
-AI 関連の情報はすぐ古くなるため、月に 1 回程度この手順で見直す。
-メインのセッションは **進行役** に徹し、ページの調査と書き換えは章ごとにサブエージェント `chapter-refresher` に任せる。
-各章の調査結果はサブエージェントの中で閉じるので、メインのコンテキストには章ごとの短い報告だけが残る。
+AI-related information goes stale quickly, so review the content about once a month with this procedure.
+The main session acts only as the **coordinator**. Research and rewriting are handed to the `chapter-refresher` subagent, one chapter at a time.
+Each chapter's research stays inside its subagent, so only a short report per chapter remains in the main context.
 
-## ルール
+The site is bilingual. **English (`src/content/docs/en/`) is the source of truth**, and Japanese (`src/content/docs/ja/`) is a translation at the same relative path. The subagent updates the English page and then mirrors the change into the Japanese page.
 
-- 対象は、フロントマターの `lastUpdated` が **今日から 2 か月以上前**（`lastUpdated <= 今日 − 2 か月`）のページ
-- 1 つの章を 1 つのサブエージェントで処理する。複数の章を 1 つのサブエージェントにまとめない
-- 章は **1 章ずつ順番に** 処理する（並列にしない）。前の章の結果を確認してから次の章へ進む
-- 1 回の依頼で、対象ページのある全章が終わるまで進める
+## Rules
 
-## 手順
+- Targets are pages whose English frontmatter `lastUpdated` is **two months or more before today** (`lastUpdated <= today − 2 months`)
+- One chapter per subagent. Don't combine several chapters into one subagent
+- Process chapters **one at a time, in order** (not in parallel). Check the previous chapter's result before moving on
+- In one request, continue until every chapter with target pages is done
 
-### 1. 準備
+## Steps
 
-1. `main` を最新にし、作業ブランチ `content-refresh/YYYY-MM`（今日の年月）を作る
-2. 今日の日付と、しきい値（今日 − 2 か月）を決める
-3. 対象ページを洗い出す:
+### 1. Prepare
+
+1. Update `main` and create a work branch `content-refresh/YYYY-MM` (this year and month)
+2. Determine today's date and the threshold (today − 2 months)
+3. List the target pages:
 
    ```bash
-   cd src/content/docs && grep -H "^lastUpdated:" -r . | sed 's/:lastUpdated: */ /' | sort -k2
+   cd src/content/docs/en && grep -H "^lastUpdated:" -r . | sed 's/:lastUpdated: */ /' | sort -k2
    ```
 
-   しきい値以前の日付のページを、章ごとにまとめる。
+   Group the pages dated on or before the threshold by chapter.
 
-4. 対象の一覧（章ごとのページ数）をユーザーに短く伝えて、そのまま進める。対象が 0 件なら、その旨を伝えて終了する
+4. Check that the Japanese side matches: every English page should have a Japanese page at the same path. List missing or extra Japanese pages; add any missing ones to the target list so the subagent creates them
+5. Briefly tell the user the targets (number of pages per chapter) and continue. If there are none, say so and stop
 
-### 2. 章ごとの更新（順番に繰り返す）
+### 2. Update chapter by chapter (repeat in order)
 
-章の順番はサイドバーと同じにする:
+Use the same chapter order as the sidebar:
 `llm-basics` → `rag` → `mcp` → `agents` → `data-sources` → `data-modeling` → `cost-roi` → `anti-patterns` → `use-cases`
 
-対象ページのある章ごとに、次を行う。
+For each chapter with target pages:
 
-1. Agent ツールで `chapter-refresher` を起動する。プロンプトには次を書く:
-   - 章のディレクトリ（例: `src/content/docs/rag/`）
-   - 対象ページのパスの一覧（しきい値より新しいページは対象外であることも書く）
-   - 今日の日付（`lastUpdated` に書く値）
-2. 完了の報告を待つ。報告にある「他の章との食い違い」は、最後にまとめて扱うためメモしておく
-3. `npm run build` が通ることを確認する。失敗したら原因を直す
-4. その章の変更をコミットする（例: `Refresh rag chapter content (2026-12)`）。サブエージェント自身にはコミットさせない
-5. ユーザーに 1〜2 行で進捗を伝え（「RAG 章: 6 ページ見直し、3 ページ更新」など）、次の章へ進む
+1. Start `chapter-refresher` with the Agent tool. In the prompt, include:
+   - The chapter name (e.g. `rag`; the English directory is `src/content/docs/en/rag/` and the Japanese directory is `src/content/docs/ja/rag/`)
+   - The list of target pages (paths relative to the chapter directory). Say that pages newer than the threshold are out of scope
+   - Today's date (the value to write in `lastUpdated`)
+2. Wait for the report. Note any "conflicts with other chapters" in the report to handle together at the end
+3. Make sure `npm run build` passes. If it fails, fix the cause
+4. Commit the chapter's changes (e.g. `Refresh rag chapter content (2026-12)`). Don't let the subagent commit
+5. Tell the user the progress in 1–2 lines (e.g. "RAG chapter: reviewed 6 pages, updated 3") and move on to the next chapter
 
-途中でセッションが止まっても、更新済みのページは `lastUpdated` が新しくなっているので、手順 1 からやり直せば残りの章だけが対象になる。
+If the session stops midway, updated pages already have a new `lastUpdated`, so restarting from step 1 targets only the remaining chapters.
 
-### 3. 仕上げ
+### 3. Finish
 
-1. **章をまたぐ食い違い:** サブエージェントの報告にあった食い違い（料金・モデル名・上限値など、同じ事実が複数の章に書かれているもの）を確認して直す
-2. **トップページ（`src/content/docs/index.mdx`）:**
-   - 「What's new」の表の先頭に、今回の更新を 1 行で追加する（主な更新ページへのリンクと内容）
-   - 「前提とする 2026 年時点の状況」が古くなっていれば直す
-   - `lastUpdated` が対象なら、トップページ自体も見直す
-3. `npm run build` を確認してコミットし、ブランチを push して PR を作る。PR の本文には章ごとの更新内容、主な出典、確認しきれなかった点を書く
-4. ユーザーに最終報告をする: 更新した章とページ数、主な変更点、要確認の点、PR の URL
+1. **Conflicts across chapters:** check and fix the conflicts the subagents reported (facts such as prices, model names, and limits written in several chapters), in both languages
+2. **Top pages (`src/content/docs/en/index.mdx` and `src/content/docs/ja/index.mdx`):**
+   - Add a row for this refresh at the top of the "What's new" table (links to the main updated pages and a summary), in both languages
+   - Fix "The state of things in 2026" / 「前提とする 2026 年時点の状況」 if it is out of date
+   - If the top page's `lastUpdated` is a target, review the top page too
+3. Check `npm run build`, commit, push the branch, and create a PR. In the PR body, write the changes per chapter, the main sources, and anything that couldn't be confirmed
+4. Give the user a final report: chapters and page counts updated, main changes, points to check, and the PR URL

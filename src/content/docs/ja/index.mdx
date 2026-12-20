@@ -1,0 +1,134 @@
+---
+title: AI Tech Notes
+description: 若手エンジニアが LLM の基礎から RAG・MCP・エージェント開発までを順に学び、社内ナレッジ AI の構成を理解するための学習ノート。
+template: doc
+hero:
+  tagline: LLM の仕組みから RAG・MCP・エージェント開発まで、若手エンジニアが順番に学べる技術ノート。
+  actions:
+    - text: LLM の基礎から読む
+      link: /ai-tech-notes/ja/llm-basics/
+      icon: right-arrow
+      variant: primary
+    - text: GitHub で見る
+      link: https://github.com/mike-sugimoto/ai-tech-notes
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## このサイトの目的
+
+**AI Tech Notes** は、**若手エンジニアが LLM（大規模言語モデル）の基礎を学ぶ** ための技術ノートです。
+トークンやコンテキストウィンドウといった土台から始めて、RAG・MCP・エージェント開発へと順に進みます。
+題材には社内ナレッジ（Microsoft 系のデータ）を使った **AI 回答 / ドラフト作成 / レビュー支援** を取り上げ、
+最後にそれらを組み合わせたシステム構成（アーキテクチャ）を発展編として扱います。
+
+目指すのは、**「LLM がなぜそう振る舞うのか」を理解し、「何を選び、なぜそう作るか」を自分で説明できる状態** です。
+
+## 章の一覧
+
+<CardGrid stagger>
+  <Card title="LLM の基礎" icon="open-book">
+    トークン・コンテキストウィンドウ・モデル選定など、使い方と選定の土台。
+    [読む →](/ai-tech-notes/ja/llm-basics/)
+  </Card>
+  <Card title="RAG 設計" icon="puzzle">
+    チャンク戦略・検索・リランキング・評価まで、高精度回答の中核。
+    [読む →](/ai-tech-notes/ja/rag/)
+  </Card>
+  <Card title="MCP 活用" icon="seti:config">
+    MCP の役割、サーバ構成、トークン消費問題への対策、RAG との使い分け。
+    [読む →](/ai-tech-notes/ja/mcp/)
+  </Card>
+  <Card title="エージェント開発" icon="random">
+    仕様駆動開発・ループエンジニアリング・ハーネス設計・Skills・サブエージェントで、エージェントに仕事を任せる。
+    [読む →](/ai-tech-notes/ja/agents/)
+  </Card>
+  <Card title="データソース（MS中心）" icon="seti:folder">
+    File Server / Confluence / JIRA / GitHub / SharePoint への接続戦略。
+    [読む →](/ai-tech-notes/ja/data-sources/)
+  </Card>
+  <Card title="データ設計・形式" icon="document">
+    Markdown 推奨・メタデータ付与・YAML タグ・バージョン管理と重複対策。
+    [読む →](/ai-tech-notes/ja/data-modeling/)
+  </Card>
+  <Card title="アンチパターン" icon="warning">
+    データ・検索・MCP・セキュリティ・コスト・運用でよくある失敗と、その回避策の一覧。
+    [読む →](/ai-tech-notes/ja/anti-patterns/)
+  </Card>
+  <Card title="コスト・ROI" icon="approve-check">
+    コスト構造と試算、最適化の順番、コスト視点のシステム選定、ROI の測り方。
+    [読む →](/ai-tech-notes/ja/cost-roi/)
+  </Card>
+  <Card title="ユースケース（発展）" icon="rocket">
+    回答・ドラフト・レビューの代表的ユースケースと、それに対応する推奨アーキテクチャ・M365 での構成例。
+    [読む →](/ai-tech-notes/ja/use-cases/)
+  </Card>
+</CardGrid>
+
+## 読み進め方
+
+サイドバーの上から順に読むと、基礎から発展へ無理なく進めるように並べています。
+
+1. **[LLM の基礎](/ai-tech-notes/ja/llm-basics/)** — トークン・コンテキストウィンドウ・モデル選定・生成の制御。以降のすべての章の土台
+2. **[RAG](/ai-tech-notes/ja/rag/) → [MCP](/ai-tech-notes/ja/mcp/)** — LLM に社内の知識やツールを渡す 2 つの方法
+3. **[エージェント開発](/ai-tech-notes/ja/agents/)** — エージェントに仕事を任せるための考え方と仕組み
+4. **[データソース](/ai-tech-notes/ja/data-sources/) / [データ設計・形式](/ai-tech-notes/ja/data-modeling/)** — AI に読ませるデータの集め方・整え方
+5. **[コスト・ROI](/ai-tech-notes/ja/cost-roi/)** — 料金の仕組みと、コストを抑える工夫
+6. **[アンチパターン](/ai-tech-notes/ja/anti-patterns/)** — ここまでの内容を「よくある失敗」から振り返る
+7. **[ユースケース（発展）](/ai-tech-notes/ja/use-cases/)** — 学んだ要素を組み合わせ、ユースケースごとのシステム構成を確認する
+
+## スコープ
+
+- **想定読者:** LLM を使った開発に関わり始めた若手エンジニア（プログラミングの基本は分かる前提）
+- **扱う題材:** Microsoft 系を中心とした社内データ（File Server / Confluence / JIRA / GitHub / SharePoint）
+- **扱う題材:** 汎用 LLM（Claude / GPT / Gemini など）を API・クラウド経由で利用する構成
+- **対象外:** Google Workspace 系（Drive / Docs など）
+- **対象外:** モデルの事前学習・ファインチューニングの実装詳細、オンプレミス GPU 基盤の構築
+
+## What's new
+
+| 更新日 | 更新したページ | 内容 |
+| --- | --- | --- |
+| 2026-12-21 | 全ページ | サイトを英語・日本語の 2 言語にした。英語版がメインになり、日本語版は [/ja/](/ai-tech-notes/ja/) に移動 |
+| 2026-11-28 | トップ / [バージョン管理と重複対策](/ai-tech-notes/ja/data-modeling/versioning/) / [M365 構成例](/ai-tech-notes/ja/use-cases/m365-copilot-claude-reference/) | 若手向けの学習ノートとしてトップの説明と読み進め方を見直し。「重複バージョン問題」をバージョン管理に統合し、アンチパターンは索引 1 ページに整理。M365 の参考アーキテクチャをユースケース章へ移動 |
+| 2026-11-28 | トップ / [推奨アーキテクチャ](/ai-tech-notes/ja/use-cases/reference-architectures/) | 「はじめに」をトップに統合し、「システム全体像」を推奨アーキテクチャに統合（全体像・設計判断とユースケース別構成を 1 ページに整理） |
+| 2026-11-28 | [ハーネス設計](/ai-tech-notes/ja/agents/harness/) | ハーネスの構成要素、Anthropic の 3 つのパターン、長時間タスクのハーネス（初期化エージェント＋進捗ファイル）、Claude Code での対応表 |
+| 2026-11-28 | [Skills](/ai-tech-notes/ja/agents/skills/) | 必要なときだけ読み込まれる手順書の仕組み、`SKILL.md` の書き方、呼び出し方の制御、`CLAUDE.md`・MCP との使い分け |
+| 2026-11-28 | [サブエージェント](/ai-tech-notes/ja/agents/subagents/) | 別の文脈で作業して結果だけ返す仕組み、定義ファイルの書き方、エージェントチームとの違い |
+| 2026-11-28 | [エージェント開発（新章）](/ai-tech-notes/ja/agents/) | 新章を追加。[仕様駆動開発（SDD）](/ai-tech-notes/ja/agents/spec-driven/)・[ループエンジニアリング](/ai-tech-notes/ja/agents/loop-engineering/)・ハーネス設計の関係を整理 |
+
+## 前提とする 2026 年時点の状況
+
+このサイトの記述は、次のような現在の状況を前提にしています。
+
+- **RAG は「作り込むもの」から「選ぶもの」へ。** ハイブリッド検索・リランク・権限トリミング・
+  エージェント型検索がマネージドサービスで提供され始め、自前実装の範囲を選べるようになった。
+- **MCP が AI とツール/データをつなぐ標準になった。** 主要な AI クライアント・開発ツール・M365 Copilot が対応し、
+  「静的知識は RAG、最新状態や操作は MCP」という役割分担が定着しつつある。
+- **長いコンテキストとプロンプトキャッシュが一般化した。** 「全部渡す」ことは技術的には可能になったが、
+  コスト・精度・権限の観点から **検索で絞ってから渡す** 設計の重要性は変わらない。
+- **セキュリティの論点が具体化した。** 間接プロンプトインジェクションや過剰な権限（Excessive Agency）など、
+  LLM 特有のリスクが OWASP などで体系化され、設計段階での対策が求められている。
+
+## 表記ルール
+
+| 要素 | 意味 |
+| --- | --- |
+| ページ末尾の **参考・出典** | 記述の根拠にした一次情報（公式ドキュメント・仕様・公式ブログ）へのリンク |
+| フッターの **最終更新日** | そのページの内容を最新情報に照らして見直した日付 |
+| 「**注意**」ボックス | プレビュー機能・変更されやすい料金や仕様など、採用前に確認が必要な点 |
+| 「**ヒント**」ボックス | 実務での勘所・判断のコツ |
+
+:::note[情報の鮮度について]
+AI 関連のサービス名・料金・機能の提供状況は短期間で変わります。
+数値や機能の可否は、各ページの最終更新日時点の情報として扱い、採用前に出典リンク先で最新状況を確認してください。
+:::
+
+## 参考・出典
+
+- [Model Context Protocol — Introduction](https://modelcontextprotocol.io/) — modelcontextprotocol.io
+- [Microsoft 365 Copilot connectors overview](https://learn.microsoft.com/microsoftsearch/connectors-overview) — Microsoft Learn
+- [Relevance in Azure AI Search](https://learn.microsoft.com/azure/search/search-relevance-overview) — Microsoft Learn
+- [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/) — OWASP GenAI Security Project

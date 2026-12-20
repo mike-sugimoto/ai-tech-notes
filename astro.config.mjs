@@ -4,35 +4,65 @@ import starlight from '@astrojs/starlight';
 import mermaid from 'astro-mermaid';
 
 // https://astro.build/config
-// Mermaid 図のフォント。Web フォント（Inter / Noto Sans JP）を使うと、フォントの読み込み前に
-// 文字幅が計測されてラベルが切れることがあるため、端末にインストール済みのフォントだけを指定する。
+// Font for Mermaid diagrams. With web fonts (Inter / Noto Sans JP), text width can be measured
+// before the font loads and labels get cut off, so only fonts already installed on the device are listed.
 const DIAGRAM_FONT =
   "'Segoe UI','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI',Meiryo,system-ui,sans-serif";
+
+// Pages that existed before the site became bilingual. Their URLs had no locale prefix
+// (e.g. /ai-tech-notes/rag/) and served Japanese content, so they redirect to /ja/.
+const LEGACY_JA_PAGES = [
+  'agents', 'agents/harness', 'agents/loop-engineering', 'agents/skills', 'agents/spec-driven',
+  'agents/subagents',
+  'anti-patterns',
+  'cost-roi', 'cost-roi/optimization', 'cost-roi/roi', 'cost-roi/system-selection',
+  'data-modeling', 'data-modeling/metadata', 'data-modeling/versioning', 'data-modeling/yaml-tags',
+  'data-sources', 'data-sources/confluence', 'data-sources/file-server', 'data-sources/github',
+  'data-sources/jira', 'data-sources/sharepoint',
+  'llm-basics', 'llm-basics/context-window', 'llm-basics/generation-controls', 'llm-basics/models',
+  'llm-basics/tokens',
+  'mcp', 'mcp/rag-vs-mcp', 'mcp/server-design', 'mcp/token-cost',
+  'rag', 'rag/agent-memory', 'rag/chunking', 'rag/context-and-caching', 'rag/evaluation',
+  'rag/retrieval',
+  'use-cases', 'use-cases/draft-generation', 'use-cases/knowledge-qa',
+  'use-cases/m365-copilot-claude-reference', 'use-cases/reference-architectures',
+  'use-cases/review-assist',
+];
 
 export default defineConfig({
   // GitHub Pages: https://mike-sugimoto.github.io/ai-tech-notes/
   site: 'https://mike-sugimoto.github.io',
   base: '/ai-tech-notes',
   trailingSlash: 'always',
-  // 統合・移動したページの旧 URL を新しい場所へ転送する
+  // Old URLs of moved or merged pages forward to their new location
   redirects: {
-    '/anti-patterns/mcp-token-waste/': '/ai-tech-notes/mcp/token-cost/',
-    '/overview/about/': '/ai-tech-notes/',
-    '/overview/architecture/': '/ai-tech-notes/use-cases/reference-architectures/',
-    '/mcp/m365-copilot-claude-reference/': '/ai-tech-notes/use-cases/m365-copilot-claude-reference/',
-    '/anti-patterns/data-duplication/': '/ai-tech-notes/data-modeling/versioning/',
+    // The site root opens the default (English) locale
+    '/': '/ai-tech-notes/en/',
+    // Pages merged or moved before the site became bilingual
+    '/anti-patterns/mcp-token-waste/': '/ai-tech-notes/ja/mcp/token-cost/',
+    '/overview/about/': '/ai-tech-notes/ja/',
+    '/overview/architecture/': '/ai-tech-notes/ja/use-cases/reference-architectures/',
+    '/mcp/m365-copilot-claude-reference/': '/ai-tech-notes/ja/use-cases/m365-copilot-claude-reference/',
+    '/anti-patterns/data-duplication/': '/ai-tech-notes/ja/data-modeling/versioning/',
+    // Pre-i18n URLs without a locale prefix
+    ...Object.fromEntries(
+      LEGACY_JA_PAGES.map((page) => [`/${page}/`, `/ai-tech-notes/ja/${page}/`]),
+    ),
   },
   integrations: [
     starlight({
       title: 'AI Tech Notes',
-      // サイトロゴ（ヘッダーのタイトル横）とファビコン
+      // Site logo (next to the header title) and favicon
       logo: { src: './src/assets/logo.svg', alt: 'AI Tech Notes' },
       favicon: '/favicon.svg',
-      description: '若手エンジニアが LLM の基礎から RAG・MCP・エージェント開発まで順に学ぶための技術ノート',
-      // 単一言語（日本語）サイト。root ロケールを1つだけ定義すると言語切替UIは出ない。
-      defaultLocale: 'root',
+      description:
+        'Technical notes for junior engineers learning LLM development step by step: LLM basics, RAG, MCP, and agent development.',
+      // Bilingual site. English is the default (and the source of truth); Japanese is a translation.
+      // Content lives in src/content/docs/en/ and src/content/docs/ja/.
+      defaultLocale: 'en',
       locales: {
-        root: { label: '日本語', lang: 'ja' },
+        en: { label: 'English', lang: 'en' },
+        ja: { label: '日本語', lang: 'ja' },
       },
       social: [
         {
@@ -42,9 +72,9 @@ export default defineConfig({
         },
       ],
       customCss: ['./src/styles/custom.css'],
-      // ページ下部の「前へ / 次へ」リンクは表示しない（サイドバーと目次で移動する）
+      // No "previous / next" links at the bottom of pages (readers move with the sidebar and TOC)
       pagination: false,
-      // Web フォント（Inter + 日本語 Noto Sans JP）。Zenn 風の濃青配色は custom.css 側で指定。
+      // Web fonts (Inter + Noto Sans JP for Japanese). The dark-blue color scheme is in custom.css.
       head: [
         {
           tag: 'link',
@@ -66,57 +96,67 @@ export default defineConfig({
           },
         },
       ],
-      // 全文検索（Pagefind）は Starlight 標準で有効
+      // Full-text search (Pagefind) is enabled by default in Starlight.
+      // Sidebar labels are English; `translations` gives the Japanese label.
+      // `autogenerate` directories are relative to each locale folder.
       sidebar: [
-        // トップページ（index.mdx）をメニュー先頭に統合
-        { label: 'はじめに', link: '/' },
+        // The top page (index.mdx) is the first menu item
+        { label: 'Introduction', translations: { ja: 'はじめに' }, slug: 'index' },
         {
-          label: 'LLM の基礎',
+          label: 'LLM Basics',
+          translations: { ja: 'LLM の基礎' },
           items: [{ autogenerate: { directory: 'llm-basics' } }],
         },
         {
-          label: 'RAG 設計',
+          label: 'RAG Design',
+          translations: { ja: 'RAG 設計' },
           items: [{ autogenerate: { directory: 'rag' } }],
         },
         {
-          label: 'MCP 活用',
+          label: 'Using MCP',
+          translations: { ja: 'MCP 活用' },
           items: [{ autogenerate: { directory: 'mcp' } }],
         },
         {
-          label: 'エージェント開発',
+          label: 'Agent Development',
+          translations: { ja: 'エージェント開発' },
           items: [{ autogenerate: { directory: 'agents' } }],
         },
         {
-          label: 'データソース',
+          label: 'Data Sources',
+          translations: { ja: 'データソース' },
           items: [{ autogenerate: { directory: 'data-sources' } }],
         },
         {
-          label: 'データ設計・形式',
+          label: 'Data Design & Formats',
+          translations: { ja: 'データ設計・形式' },
           items: [{ autogenerate: { directory: 'data-modeling' } }],
         },
-        // アンチパターンは各章の失敗例をまとめた索引 1 ページだけなので、グループにせず直接リンクする
-        { label: 'アンチパターン', link: '/anti-patterns/' },
+        // The anti-patterns chapter is a single index page of failures from each chapter, so link it directly
+        { label: 'Anti-patterns', translations: { ja: 'アンチパターン' }, slug: 'anti-patterns' },
         {
-          label: 'コスト・ROI',
+          label: 'Cost & ROI',
+          translations: { ja: 'コスト・ROI' },
           items: [{ autogenerate: { directory: 'cost-roi' } }],
         },
-        // 各論を読んだ後に具体例として読むため、ユースケースは最後に置く
+        // Use cases come last: readers study them as concrete examples after the individual topics
         {
-          label: 'ユースケース（発展）',
+          label: 'Use Cases (Advanced)',
+          translations: { ja: 'ユースケース（発展）' },
           items: [{ autogenerate: { directory: 'use-cases' } }],
         },
       ],
     }),
-    // astro-mermaid は Starlight より後に置く（Astro 7 では Starlight が設定した Sätteri 処理系に図の変換を追加するため）
+    // Put astro-mermaid after Starlight (in Astro 7 it adds diagram conversion to the Sätteri pipeline Starlight sets up)
     mermaid({
-      // draw.io 風のシステマティックな図。影や光彩は付けず、線は直角に折れる配線にする。
-      // 図は 1 回だけ描画し（autoTheme 無効）、ライト/ダークの配色は custom.css の --dg-* 変数で
-      // SVG を上書きして切り替える。ここの themeVariables は CSS で上書きしない部分のフォールバック。
+      // Systematic, draw.io-like diagrams: no shadows or glow, edges routed at right angles.
+      // Diagrams render once (autoTheme off); custom.css switches light/dark colors by overriding
+      // the SVG with --dg-* variables. themeVariables here are fallbacks for parts CSS doesn't override.
       autoTheme: false,
       theme: 'base',
       mermaidConfig: {
         fontFamily: DIAGRAM_FONT,
-        // ELK レイアウト（@mermaid-js/layout-elk）: 辺を水平・垂直の線分だけで引く（直交配線）
+        // ELK layout (@mermaid-js/layout-elk): edges drawn only with horizontal and vertical segments
         layout: 'elk',
         elk: {
           mergeEdges: false,
@@ -126,14 +166,14 @@ export default defineConfig({
           fontFamily: DIAGRAM_FONT,
           fontSize: '16px',
           background: '#ffffff',
-          // ノード（draw.io の標準的な青）
+          // Nodes (draw.io standard blue)
           primaryColor: '#dae8fc',
           mainBkg: '#dae8fc',
           primaryBorderColor: '#6c8ebf',
           primaryTextColor: '#1a1a1a',
           nodeBorder: '#6c8ebf',
           nodeTextColor: '#1a1a1a',
-          // 補助（サブグラフ・代替ノード）
+          // Secondary (subgraphs, alternative nodes)
           secondaryColor: '#f5f5f5',
           secondaryBorderColor: '#666666',
           secondaryTextColor: '#1a1a1a',
@@ -142,12 +182,12 @@ export default defineConfig({
           tertiaryTextColor: '#1a1a1a',
           clusterBkg: '#f5f5f5',
           clusterBorder: '#666666',
-          // 線・ラベル・テキスト
+          // Lines, labels, text
           lineColor: '#333333',
           textColor: '#1a1a1a',
           titleColor: '#1a1a1a',
           edgeLabelBackground: '#ffffff',
-          // ER/シーケンス等の汎用
+          // Generic (ER / sequence, etc.)
           labelBoxBkgColor: '#dae8fc',
           labelBoxBorderColor: '#6c8ebf',
           actorBkg: '#dae8fc',
@@ -156,7 +196,7 @@ export default defineConfig({
         flowchart: {
           useMaxWidth: true,
           htmlLabels: true,
-          // ELK が求めた折れ点をそのまま直線で結ぶ（曲線にしない）
+          // Connect the bend points ELK computes with straight lines (no curves)
           curve: 'linear',
           padding: 12,
           nodeSpacing: 36,
