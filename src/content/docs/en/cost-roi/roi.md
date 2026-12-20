@@ -79,7 +79,7 @@ When you use it for management decisions, back it up with **numbers that actuall
 ## Criteria for moving from PoC to production
 
 Before the PoC, decide **the conditions for going to production** as numbers. If you decide later, you tend to keep extending the PoC based on impressions
-(→ [Anti-patterns — Stuck at PoC](/ai-tech-notes/en/anti-patterns/#組織運用面のアンチパターン)).
+(→ [Anti-patterns — Stuck at PoC](/ai-tech-notes/en/anti-patterns/#organizational-and-operational-anti-patterns)).
 
 ```mermaid
 flowchart LR
