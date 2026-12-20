@@ -85,7 +85,7 @@ Key points for the decision:
 
 - Compare **the monthly API cost per person** with **the per-seat price**. Work with many heavy users tends to favor per-seat pricing; specific work in a limited set of departments tends to favor pay-as-you-go
 - Combining both is also common (a ready-made assistant for daily work, your own system for specialized tasks). For the big picture, see
-  [Recommended architecture — Build or buy](/ai-tech-notes/en/use-cases/reference-architectures/#作るか使うかbuild-vs-buy) and
+  [Recommended architecture — Build or buy](/ai-tech-notes/en/use-cases/reference-architectures/#build-vs-buy) and
   [Reference architecture — M365 Copilot × Claude](/ai-tech-notes/en/use-cases/m365-copilot-claude-reference/)
 - The operations effort of a custom setup is often overlooked. Compare including labor in [Measuring ROI](/ai-tech-notes/en/cost-roi/roi/)
 

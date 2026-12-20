@@ -47,7 +47,7 @@ flowchart TB
 - **Separate each document:** Marking document boundaries with XML tags (for example, `<document>`) makes it clear which document an answer is based on
 - **Put long documents before the question:** When handling many documents, putting the documents first and the question last tends to improve answer quality
 - If you use an API's citation feature (such as Claude's search result blocks), pass the data in the required format
-  (→ [Knowledge Q&A — how to show sources](/ai-tech-notes/en/use-cases/knowledge-qa/#出典の示し方))
+  (→ [Knowledge Q&A — how to show sources](/ai-tech-notes/en/use-cases/knowledge-qa/#how-to-show-sources))
 
 ## What prompt caching changes
 

@@ -26,7 +26,7 @@ flowchart LR
 | **Less rework and fewer mistakes** | Cases avoided × cost to fix one case | Number of review comments, number of incidents and rework cases |
 | **Shorter waiting time** | Days saved waiting for approval or review | Time items stay waiting in the workflow |
 
-For quality and business metrics by use case, see [Use case overview — What to measure the effect with](/ai-tech-notes/en/use-cases/#何で効果を測るかkpi-の例).
+For quality and business metrics by use case, see [Use case overview — What to measure the effect with](/ai-tech-notes/en/use-cases/#how-to-measure-the-effect-example-kpis).
 
 ### What to include in the total cost
 

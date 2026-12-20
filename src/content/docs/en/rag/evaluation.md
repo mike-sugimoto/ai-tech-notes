@@ -70,7 +70,7 @@ Scoring answer quality by hand does not scale. **Having an LLM score it (LLM-as-
 - Watch for the judge model's biases (it tends to rate long answers higher, etc.)
 - Spot-check important judgments by hand to calibrate
 - Known biases include position bias, verbosity bias, and self-preference
-  (for details, see [Review assistance — cautions when letting an LLM evaluate](/ai-tech-notes/en/use-cases/review-assist/#llm-に評価させるときの注意))
+  (for details, see [Review assistance — cautions when letting an LLM evaluate](/ai-tech-notes/en/use-cases/review-assist/#cautions-when-an-llm-evaluates))
 
 ## Evaluation tools
 

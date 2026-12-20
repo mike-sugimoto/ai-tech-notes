@@ -135,7 +135,7 @@ flowchart TD
 
 Cautions:
 
-- **Separate the cache by permission** — If users with different access rights get the same cached answer, information they should not see can leak ([Permission filters](/ai-tech-notes/en/use-cases/knowledge-qa/#権限フィルタの実装))
+- **Separate the cache by permission** — If users with different access rights get the same cached answer, information they should not see can leak ([Permission filters](/ai-tech-notes/en/use-cases/knowledge-qa/#implementing-the-permission-filter))
 - Don't use it for data where freshness matters, or **use a short TTL** ([Freshness](/ai-tech-notes/en/mcp/rag-vs-mcp/))
 - Invalidate the cache when the source document is updated ([Version management](/ai-tech-notes/en/data-modeling/versioning/))
 - A loose threshold returns "close but wrong" answers, so tune it together with accuracy evaluation

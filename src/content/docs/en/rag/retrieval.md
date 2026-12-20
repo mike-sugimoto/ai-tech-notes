@@ -147,7 +147,7 @@ If you add permission filters later, accidents happen. Build in a design that **
 
 - For cost, the best approach is a broad first search, then **narrow down after reranking before passing to the LLM** → [optimization](/ai-tech-notes/en/cost-roi/optimization/)
 - Note that retrieved documents change for every query, so **prompt caching does not work well** for them ([context and caching](/ai-tech-notes/en/rag/context-and-caching/))
-- For a comparison of ways to implement permission filters, see [Knowledge Q&A — implementing permission filters](/ai-tech-notes/en/use-cases/knowledge-qa/#権限フィルタの実装)
+- For a comparison of ways to implement permission filters, see [Knowledge Q&A — implementing permission filters](/ai-tech-notes/en/use-cases/knowledge-qa/#implementing-the-permission-filter)
 
 ## Questions your tech lead will ask
 
